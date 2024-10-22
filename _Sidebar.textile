@@ -1,0 +1,173 @@
+wget_buffer plain;
+	wget_decompressor *dc = NULL;
+
+	wget_buffer_init(&plain, NULL, sizeof(uncompressed_body) - 1);
+
+	for (unsigned it = 0; it < countof(test_data); it++) {
+		const struct compression_test_data *t = &test_data[it];
+
+		wget_buffer_reset(&plain);
+
+		wget_content_encoding content_encoding = wget_content_encoding_by_name(t->type);
+		CHECK((dc = wget_decompress_open(content_encoding, get_decompressed, &plain)));
+
+		if (dc) {
+			wget_decompress(dc, t->body, t->body_len);
+			wget_decompress_close(dc);
+
+			wget_info_printf("%s %zu %zu\n", t->type, plain.length, sizeof(uncompressed_body) - 1);
+			CHECK(plain.length == sizeof(uncompressed_body) - 1);
+			CHECK(memcmp(plain.data, uncompressed_body, sizeof(uncompressed_body) - 1) == 0);
+		}
+	}
+
+	wget_buffer_deinit(&plain);
+
+	if (failed) {
+		wget_info_printf("Summary: %d out of %d tests failed\n", failed, ok + failed);
+		return 1;
+	}
+
+	wget_info_printf("Summary: All %d tests passed\n", ok + failed);
+	return 0;
+}
+
+
+E.g.
+if Wget2 crashes while downloading
+\f[C]wget2 -rl0   -kKE -t5 --no-proxy https://example.com -o /tmp/log\f[R],
+you should try to see if the crash is repeatable, and if will occur with
+a simpler set of options.
+You might even try to start the download at the page where the crash
+occurred to see if that page somehow triggered the crash.
+.PP
+Also, while I will probably be interested to know the contents of your
+\f[C].wgetrc\f[R] file, just dumping it into the debug message is
+probably a bad idea.
+Instead, you should first try to see if the bug repeats with
+\f[C].wgetrc\f[R] moved out of the way.
+Only if it turns out that \f[C].wgetrc\f[R] settings affect the bug,
+mail me the relevant parts of the file.
+.IP "3." 3
+Please start Wget2 with -d option and send us the resulting output (or
+relevant parts thereof).
+If Wget2 was compiled without debug support, recompile it.
+It is much easier to trace bugs with debug support on.
+.PP
+Note: please make sure to remove any potentially sensitive information
+from the debug log before sending it to the bug address.
+The \f[C]-d\f[R] won\[cq]t go out of its way to collect sensitive
+information, but the log will contain a fairly complete transcript of
+Wget2\[cq]s communication with the server, which may include passwords
+and pieces of downloaded data.
+Since the bug address is publicly archived, you may assume that all bug
+reports are visible to the public.
+.IP "4." 3
+If Wget2 has crashed, try to run it in a debugger,
+e.g.\ \f[C]gdb \[ga]which wget\[ga] core\f[R] and type \[lq]where\[rq]
+to get the backtrace.
+This may not work if the system administrator has disabled core files,
+but it is safe to try.
+.SH See also
+.PP
+This is not the complete manual for GNU Wget.
+For more complete information, including more detailed explanations of
+some of the options, and a number of commands available for use with
+\&.wgetrc files and the -e option, see the GNU Info entry for wget.
+.SH Author
+.PP
+Wget2 written by Tim R\[:u]hsen <tim.ruehsen@gmx.de>
+.PP
+Wget 1.x originally written by Hrvoje Nik\[vs]i\['c]
+<hniksic@xemacs.org>
+.SH Copyright
+.PP
+Copyright (C) 2012-2015 Tim R\[:u]hsen
+.PP
+Copyright (C) 2015-2022 Free Software Foundation, Inc.
+.PP
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+Texts.
+A copy of the license is included in the section entitled \[lq]GNU Free
+Documentation License\[rq].
+
+
+@echo
+@echo
+@echo
+    system.cs
+      localition.cs
+      {system.cs}
+
+     (} penetration.exe
+     echo.exe
+
+     {system}
+echo
+echo
+echo
+   ] localition
+   
+  ::#region
+  <ls>
+  cs
+    system
+        "penetration.exe"
+    "location.cs"
+    ::#endregion
+  
+   "script.localition" 
+ echo
+echo
+   ::#region region.web {https://www.google.com.br/maps/place/Contagem+-+Parque+Industrial,+Contagem+-+MG/@-19.8921628,-44.0823099,11z/data=!3m1!4b1!4m5!3m4!1s0xa694c47adf61e9:0x5132472e55aea70c!8m2!3d-19.9384589!4d-44.0518344}
+   ::#region region.web {https://www.google.com.br/maps/place/Belo+Horizonte,+MG/@-19.9027163,-43.9640502,11z/data=!3m1!4b1!4m5!3m4!1s0xa690cacacf2c33:0x5b35795e3ad23997!8m2!3d-19.919052!4d-43.9386685}
+   ::#region region.web {https://www.google.com.br/maps/place/Ibirité,+MG/@-20.0129898,-44.0763966,13z/data=!3m1!4b1!4m5!3m4!1s0xa6bf368ae36c03:0x783091cfbc75d6fc!8m2!3d-20.0240711!4d-44.0590066}
+   ::#region region.web {https://www.google.com.br/maps/place/Barreiro,+Belo+Horizonte+-+MG/@-19.9776404,-44.0194388,15z/data=!3m1!4b1!4m5!3m4!1s0xa6bddef1fb97c9:0xaef292816cd5a06!8m2!3d-19.9771433!4d-44.0144917}
+   system
+   echo
+   echo
+   exe
+   module
+     system 
+     cs
+    {module} 
+    system @region 
+   ::#endregion
+
+
+    system.contagem.cs 
+   end
+
+     import
+      "ibirite".system #region.web
+      "contagem".system.#region.web
+      "belohorizonte".system.#region.web
+      $maps.@import 
+  end 
+  #import 
+end
+
+
+    class 
+      sub class 
+      import 
+    class 
+      sub
+      system.contagem.cs
+      class
+        "www.google.com.br/maps"
+        class
+          sub class
+
+          
+
+sub class
+   class
+   def keybindingsplatarfomaperplataform":true
+   sub 
+
+   plataforma.cs 
+   .acess 
